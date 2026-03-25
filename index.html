@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#0a2342"/>
+<title>Cristal Oasis – Investment für deutsche Werften & Marinestandorte</title>
+<style>
+  :root {
+    --navy: #0a2342;
+    --ocean: #1565c0;
+    --teal: #00897b;
+    --gold: #f59e0b;
+    --sand: #fdf6e3;
+    --light: #f0f4f8;
+    --white: #ffffff;
+    --text: #1a202c;
+    --muted: #64748b;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(10,35,66,0.13);
+    --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    --spacing: 1rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, #1e3a5f 55%, var(--ocean) 100%);
+    color: var(--white);
+    padding: 3rem 1.25rem 2.25rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,158,11,0.18);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+    padding: 0.25rem 0.875rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.375rem, 5vw, 2.125rem);
+    font-weight: 800;
+    letter-spacing: -0.03125rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 30rem;
+    margin: 0 auto 1.5rem;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0.625rem;
+    padding: 0.625rem 1.125rem;
+    text-align: center;
+    min-width: 6.25rem;
+  }
+  .hero-stat .val {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    display: block;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.0625rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.25rem;
+  }
+  .share-bar {
+    display: flex;
+    gap: 0.625rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.625rem 1.25rem;
+    border: none;
+    border-radius: 100px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-wa { background: #25d366; color: #fff; }
+  .btn-wa:hover { background: #1da851; transform: translateY(-0.0625rem); }
+  .btn-mail { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-mail:hover { background: rgba(255,255,255,0.25); transform: translateY(-0.0625rem); }
+  .btn-copy { background: var(--gold); color: var(--navy); }
+  .btn-copy:hover { background: #e08e00; transform: translateY(-0.0625rem); }
+  .btn svg { width: 0.9375rem; height: 0.9375rem; flex-shrink: 0; }
+
+  /* ── NAV ── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--navy);
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: 0 0.125rem 0.75rem rgba(10,35,66,0.35);
+  }
+  .nav-wrap::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    display: flex;
+    padding: 0 0.75rem;
+    min-width: max-content;
+  }
+  .nav-pill {
+    padding: 0.8125rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+    letter-spacing: 0.01875rem;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── GALLERY ── */
+  .gallery-hero {
+    background: #000;
+    color: #fff;
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+  .gallery-hero h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .gallery-hero p {
+    font-size: 0.875rem;
+    opacity: 0.75;
+    margin-bottom: 1.5rem;
+  }
+  .gallery-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    background: #1a1a1a;
+    overflow: hidden;
+  }
+  .gallery-slide {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-size: cover;
+    background-position: center;
+  }
+  .gallery-slide.active { display: block; }
+  .gallery-nav {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 10;
+  }
+  .gallery-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .gallery-dot.active { background: var(--gold); }
+  .gallery-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+    transition: var(--transition);
+    font-size: 1.25rem;
+  }
+  .gallery-btn:hover { background: rgba(0,0,0,0.8); }
+  .gallery-btn-prev { left: 1rem; }
+  .gallery-btn-next { right: 1rem; }
+  .gallery-counter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 5;
+  }
+
+  /* ── MAIN ── */
+  .main { max-width: 48.75rem; margin: 0 auto; padding: 1.5rem 0.875rem 3.75rem; }
+
+  /* ── SECTION CARDS ── */
+  .section-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(21,101,192,0.08);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.125rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .section-header:hover { background: var(--light); }
+  .section-icon {
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .section-title { flex: 1; }
+  .section-title h2 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 0.125rem;
+  }
+  .section-title p {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .chevron {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--muted);
+    transition: transform var(--transition);
+    flex-shrink: 0;
+  }
+  .section-card.open .chevron { transform: rotate(180deg); }
+  .section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(.4,0,.2,1);
+  }
+  .section-card.open .section-body { max-height: 9999px; }
+  .section-inner {
+    padding: 0.25rem 1.25rem 1.5rem;
+    border-top: 1px solid var(--light);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .prose p { margin-bottom: 0.875rem; font-size: 0.875rem; line-height: 1.75; color: #374151; }
+  .prose h3 { font-size: 0.875rem; font-weight: 700; color: var(--navy); margin: 1.25rem 0 0.5rem; text-transform: uppercase; letter-spacing: 0.03125rem; }
+  .prose ul { padding-left: 1.125rem; margin-bottom: 0.875rem; }
+  .prose li { font-size: 0.875rem; color: #374151; margin-bottom: 0.375rem; line-height: 1.6; }
+  .prose strong { color: var(--navy); }
+
+  /* ── BOXES ── */
+  .highlight {
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8fe 100%);
+    border-left: 0.25rem solid var(--teal);
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    margin: 1rem 0;
+    font-size: 0.8125rem;
+    color: #1b5e3b;
+    line-height: 1.6;
+  }
+  .warning-box {
+    background: #fff8e1;
+    border-left: 0.25rem solid var(--gold);
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    margin: 1rem 0;
+    font-size: 0.8125rem;
+    color: #7c5e00;
+  }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 0.625rem; border: 1px solid #e2e8f0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+  thead tr { background: var(--navy); color: var(--white); }
+  thead th { padding: 0.6875rem 0.875rem; text-align: left; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.01875rem; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:hover { background: #e8f4fd; }
+  tbody td { padding: 0.625rem 0.875rem; border-bottom: 1px solid #e9edf2; white-space: nowrap; }
+  .td-highlight { color: var(--teal); font-weight: 700; }
+  .td-gold { color: #c47d00; font-weight: 700; }
+
+  /* ── GRID CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+  .unit-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: var(--transition);
+  }
+  .unit-card:hover { border-color: var(--ocean); transform: translateY(-0.125rem); box-shadow: var(--shadow); }
+  .unit-card.best { border-color: var(--teal); background: linear-gradient(135deg, #e8f5f0, #f0faf6); }
+  .unit-num { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.0625rem; color: var(--muted); margin-bottom: 0.375rem; }
+  .unit-price { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-bottom: 0.25rem; }
+  .unit-size { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.625rem; }
+  .unit-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 100px;
+    margin: 0.125rem 0.125rem 0 0;
+  }
+
+  /* ── FINANCING ── */
+  .fin-scenario {
+    background: #f8fafc;
+    border-left: 3px solid var(--ocean);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+  .fin-title { font-size: 0.875rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .fin-row { display: flex; justify-content: space-between; margin: 0.3125rem 0; font-size: 0.8125rem; }
+  .fin-label { color: var(--muted); }
+  .fin-value { color: var(--navy); font-weight: 600; }
+  .fin-highlight { background: linear-gradient(to right, #e8f4fd, #fef3c7); padding: 0.5rem; margin: 0.5rem -1rem -0.5rem -1rem; }
+
+  /* ── METRICS ── */
+  .metrics { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+  .metric {
+    flex: 1;
+    min-width: 80px;
+    background: linear-gradient(135deg, var(--navy), #1565c0);
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    text-align: center;
+  }
+  .metric .mval { font-size: 1.375rem; font-weight: 800; color: var(--gold); display: block; line-height: 1; }
+  .metric .mlbl { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.0625rem; color: rgba(255,255,255,0.65); margin-top: 0.3125rem; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 1.75rem; margin: 1rem 0; }
+  .timeline::before { content:''; position:absolute; left:0.625rem; top:0; bottom:0; width:2px; background: linear-gradient(to bottom, var(--ocean), var(--teal)); }
+  .tl-item { position: relative; margin-bottom: 1.25rem; }
+  .tl-dot {
+    position: absolute;
+    left: -1.5rem;
+    top: 0.25rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2.5px solid var(--ocean);
+    z-index: 1;
+  }
+  .tl-item.done .tl-dot { background: var(--teal); border-color: var(--teal); }
+  .tl-phase { font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.075rem; color: var(--ocean); margin-bottom: 0.25rem; }
+  .tl-title { font-size: 0.875rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+  .tl-desc { font-size: 0.8125rem; color: #4b5563; line-height: 1.55; }
+
+  /* ── WERFTEN MAP ── */
+  .werften-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 1rem 0; }
+  .werft-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f8fafc, #f0f4f8);
+  }
+  .werft-name { font-size: 0.9375rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+  .werft-location { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .werft-spec { font-size: 0.8125rem; color: #374151; line-height: 1.5; }
+
+  /* ── CONTACT ── */
+  .contact-card {
+    background: linear-gradient(135deg, var(--navy), #1e3a5f);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  .contact-card h2 { font-size: 1.125rem; font-weight: 800; margin-bottom: 0.375rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; font-size: 0.8125rem; }
+  .contact-info a { color: var(--gold); text-decoration: none; }
+
+  /* ── FOOTER ── */
+  .footer { text-align: center; padding: 1.25rem; font-size: 0.6875rem; color: var(--muted); border-top: 1px solid #e2e8f0; margin-top: 0.5rem; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(5rem);
+    background: #1a202c;
+    color: #fff;
+    padding: 0.75rem 1.375rem;
+    border-radius: 100px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 500px) {
+    .hero { padding: 2.25rem 1rem 1.75rem; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .metrics { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚓ Investment Opportunity · März 2026</div>
+  <h1>Cristal Oasis <span>Cabarete</span></h1>
+  <p class="hero-sub">Für deutsche Marinestützpunkte & Werftenstandorte – Ein USD-Sachwert jenseits des Euros</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="val">17</span><span class="lbl">Exkl. Einheiten</span></div>
+    <div class="hero-stat"><span class="val">4</span><span class="lbl">Verfügbar</span></div>
+    <div class="hero-stat"><span class="val">~6M</span><span class="lbl">USD Volumen</span></div>
+    <div class="hero-stat"><span class="val">41%</span><span class="lbl">5J Return</span></div>
+  </div>
+  <div class="share-bar">
+    <button class="btn btn-wa" onclick="shareWhatsApp()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </button>
+    <button class="btn btn-mail" onclick="shareEmail()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      E-Mail
+    </button>
+    <button class="btn btn-copy" onclick="copyLink()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Link
+    </button>
+  </div>
+</div>
+
+<!-- GALLERY HERO -->
+<div class="gallery-hero">
+  <h2>🏖 Produktfotos – 28 Original-Bilder</h2>
+  <p>Swipe oder klicke zum Durchblättern</p>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-container" id="gallery">
+  <div class="gallery-slide active" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-5.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-26.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-19.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-1.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-7.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-13.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-9.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-11.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-6.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_ForSale_cystaloasis-15.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-3.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-33.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-4.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-2.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-14.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-13.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-9.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-25.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-17.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-24.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-35.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-37.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-22.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-19.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-20.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-29.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-30.jpg"></div>
+  <div class="gallery-slide" data-src="https://realtordr.com/wp-content/uploads/2026/03/RealtorDR_Cabarete_Sosua_ForSale_cystaloasis-39.jpg"></div>
+  
+  <button class="gallery-btn gallery-btn-prev" onclick="prevSlide()">❮</button>
+  <button class="gallery-btn gallery-btn-next" onclick="nextSlide()">❯</button>
+  <div class="gallery-counter"><span id="current">1</span> / <span id="total">28</span></div>
+  <div class="gallery-nav" id="dots"></div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap" id="nav">
+  <div class="nav-inner">
+    <div class="nav-pill active" onclick="scrollTo('s1',this)">Deutsche Werften</div>
+    <div class="nav-pill" onclick="scrollTo('s2',this)">Produkt</div>
+    <div class="nav-pill" onclick="scrollTo('s3',this)">Zahlen</div>
+    <div class="nav-pill" onclick="scrollTo('s4',this)">Finanzierung</div>
+    <div class="nav-pill" onclick="scrollTo('s5',this)">Zielgruppen</div>
+    <div class="nav-pill" onclick="scrollTo('s6',this)">Kontakt</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SECTION 1: Deutsche Werften & Marinestandorte -->
+  <div class="section-card open" id="s1">
+    <div class="section-header" onclick="toggle(this)">
+      <div class="section-icon" style="background:#e8f0fe;">⚓</div>
+      <div class="section-title">
+        <h2>Deutsche Marine & Werftenstandorte</h2>
+        <p>Von der Unterweser bis zur Ostsee – Führungskräfte mit Atlantik-Perspektive</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+        <div class="prose">
+          <p><strong>Deutschland hat 28 aktive Werften und 8 Marinestützpunkte:</strong> Sie bauen Fregatten, U-Boote, Minensuchboote, Versorger und moderne Drohnen-Plattformen. Ihre Teams sind hochqualifiziert, krisenresistent, und verdienen solide Einkommen in EUR.</p>
+          <p>Die Rheinmetall-Übernahme von Naval Vessels Lürssen verstärkt die Bedeutung der Werftenlandschaft für Deutschlands maritime Souveränität. Gleichzeitig entsteht bei Entscheidungsträgern eine klare Strategie-Frage:</p>
+        </div>
+        
+        <div class="highlight">
+          <strong>Wie sichere ich mein Vermögen, wenn mein Einkommen in EUR fällt und geopolitische Risiken wachsen?</strong>
+        </div>
+
+        <div class="prose"><h3>Hauptstandorte & Cluster</h3></div>
+
+        <div class="werften-grid">
+          <div class="werft-card">
+            <div class="werft-name">🚢 Bremen-Vegesack / Unterweser</div>
+            <div class="werft-location">Lürssen · Atlas Elektronik · Meyer Werft (Papenburg) · Fassmer (Berne)</div>
+            <div class="werft-spec"><strong>Kernkompetenzen:</strong> Kriegsschiffe, Luxusjachten, U-Boot-Systeme, Hydro-Messtechnik. Ca. 8.000 hochqualifizierte Mitarbeiter. Geschätzte HNW-Führungskräfte: 200–300.</div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">🛢️ Hamburg & Elbebündel</div>
+            <div class="werft-location">ThyssenKrupp Marine Systems · Blohm + Voss · Damen · Siemens Maritime</div>
+            <div class="werft-spec"><strong>Kernkompetenzen:</strong> U-Boote, Offshore-Windkraftanlagen, Versorgungsschiffe, Marineschnellboote. Ca. 15.000 Ingenieur:innen & Manager. HNW-Cluster: 400–600.</div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">⚔️ Kiel & Ostseeküste</div>
+            <div class="werft-location">German Naval Yards · HDW (U-Boot-Simulatoren) · Bundeswehrverwaltung</div>
+            <div class="werft-spec"><strong>Kernkompetenzen:</strong> K130-Korvetten, Minenräumer, Unterwasser-Drohnen, Trägerraketen-Systeme. Ca. 3.500 hochqualifizierte Mitarbeiter. HNW-Potential: 100–150.</div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">🌊 Bremerhaven & Häfen</div>
+            <div class="werft-location">Bremerhaven Port Authority · Offshore-Terminal-Betreiber · Container & Logistik</div>
+            <div class="werft-spec"><strong>Kernkompetenzen:</strong> Offshore-Windkraft, Containerumschlag, Hafenmanagement, Schiffbau-Zulieferer. Ca. 12.000 Manager & Spezialisten. HNW-Pool: 300–400.</div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">🛠️ Emden & Papenburg</div>
+            <div class="werft-location">Meyer Werft · Damen · Rhenus Offshore</div>
+            <div class="werft-spec"><strong>Kernkompetenzen:</strong> Passagierschiffe, Marineversorger, Forschungsschiffe. Ca. 2.500 Ingenieur:innen. HNW-Zielgruppe: 60–100.</div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">⚡ Wilhelmshaven & Jade</div>
+            <div class="werft-location">Jade Weser Port · Bundeswehr-Marinestützpunkt · Offshore-Betreiber</div>
+            <div class="werft-spec"><strong>Kernkompetenzen:</strong> Militärische Marinistik, Offshore-Energielogistik, LNG-Umschlag. Ca. 2.000 Spezialisten. HNW-Potential: 50–80.</div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><span class="mval">28</span><span class="mlbl">Werften in DE</span></div>
+          <div class="metric"><span class="mval">8</span><span class="mlbl">Marinestützpunkte</span></div>
+          <div class="metric"><span class="mval">1.2M+</span><span class="mlbl">Fachkräfte</span></div>
+          <div class="metric"><span class="mval">€50B+</span><span class="mlbl">Jahresumsatz</span></div>
+        </div>
+
+        <div class="warning-box">
+          💡 <strong>Schlüsselinsight:</strong> Die Gesamtheit dieser Cluster generiert ca. 1.200–1.500 hochqualifizierte, deutschsprachige HNW-Investoren mit stabilen 6-stelligen EUR-Einkommen – und akutem Bedarf nach USD-Diversifikation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Produkt -->
+  <div class="section-card" id="s2">
+    <div class="section-header" onclick="toggle(this)">
+      <div class="section-icon" style="background:#fef3c7;">🏖</div>
+      <div class="section-title">
+        <h2>Cristal Oasis – Produktprofil</h2>
+        <p>Lage, Ausstattung & verfügbare Einheiten</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+        <div class="prose">
+          <h3>Standort & Lage</h3>
+          <ul>
+            <li><strong>Cabarete Bay, Dominikanische Republik</strong> – Nordküste, eine der Top-3 Wassersport-Destinationen weltweit (Kitesurfen, Wing Foil, Surfen)</li>
+            <li><strong>Downtown Cabarete:</strong> 5 Min. zu Kite Beach, 10 Min. zu Encuentro Reef, 35 Min. zum Puerto Plata International Airport</li>
+            <li><strong>Infrastruktur:</strong> Restaurants, Supermärkte, Hospitals, Schulen, Coworking-Spaces im Umkreis</li>
+          </ul>
+
+          <h3>Architektur & Technische Ausstattung</h3>
+          <ul>
+            <li>☀️ <strong>Solarpanels je Apartment</strong> – Energieautarkie, niedrige laufende Kosten</li>
+            <li>🔋 <strong>Vollautomatischer Backup-Generator</strong> – 24/7 Stromversorgung garantiert</li>
+            <li>♾️ <strong>Olympic-Size Infinity-Pool</strong> mit Meerblick, Jacuzzi, Sonnendecks</li>
+            <li>💪 <strong>State-of-the-Art Gym</strong> mit Smart-Fitness-Equipment</li>
+            <li>🔒 <strong>24/7 Security</strong> mit Biometrie, CCTV, Perimeter-Monitoring</li>
+            <li>🏠 <strong>3-Bedroom + 3+1 Bäder</strong> – 258–345 m² | Walk-in-Closets, separate Laundry-Räume</li>
+            <li>💼 <strong>Home-Office-Nische</strong> – High-Speed-Internet (Fiber & Backup-LTE)</li>
+            <li>📋 <strong>CONFOTUR-Steuervorteil</strong> – Steuerfreies Eigentum für 10+ Jahre, danach reduzierte Rates</li>
+          </ul>
+        </div>
+
+        <div class="prose"><h3>Die vier verfügbaren Einheiten</h3></div>
+
+        <div class="grid-2">
+          <div class="unit-card">
+            <div class="unit-num">Unit 301</div>
+            <div class="unit-price">$1.375.000</div>
+            <div class="unit-size">286 m² · HOA $572/Mo</div>
+            <span class="unit-tag">3BR+3.5BA</span>
+            <span class="unit-tag">Meerblick</span>
+          </div>
+          <div class="unit-card">
+            <div class="unit-num">Unit 303</div>
+            <div class="unit-price">$1.550.000</div>
+            <div class="unit-size">345 m² · HOA $690/Mo</div>
+            <span class="unit-tag">Duplex</span>
+            <span class="unit-tag" style="background:#f59e0b;">Rooftop</span>
+          </div>
+          <div class="unit-card">
+            <div class="unit-num">Unit 305</div>
+            <div class="unit-price">$1.375.000</div>
+            <div class="unit-size">314 m² · HOA $628/Mo</div>
+            <span class="unit-tag">3BR+3.5BA</span>
+            <span class="unit-tag">Meerblick</span>
+          </div>
+          <div class="unit-card best">
+            <div class="unit-num">⭐ Unit 405 Best ROI</div>
+            <div class="unit-price">$1.475.000</div>
+            <div class="unit-size">258 m² · HOA $516/Mo</div>
+            <span class="unit-tag" style="background:#00897b;">Penthouse</span>
+            <span class="unit-tag" style="background:#f59e0b;">Rooftop</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Unit</th><th>Größe</th><th>Preis USD</th><th>HOA/Mo</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td><strong>301</strong></td><td>286m²</td><td>1.375.000</td><td>572</td><td>Standard-Luxus</td></tr>
+              <tr><td><strong>303</strong></td><td>345m²</td><td>1.550.000</td><td>690</td><td>Duplex+Rooftop</td></tr>
+              <tr><td><strong>305</strong></td><td>314m²</td><td>1.375.000</td><td>628</td><td>Standard-Luxus</td></tr>
+              <tr><td><strong>405</strong></td><td>258m²</td><td class="td-highlight">1.475.000</td><td class="td-highlight">516</td><td>Penthouse+Rooftop</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight">
+          <strong>Gesamtvolumen 4 Einheiten:</strong> $5.775.000 USD
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Zahlen & ROI -->
+  <div class="section-card" id="s3">
+    <div class="section-header" onclick="toggle(this)">
+      <div class="section-icon" style="background:#d1fae5;">📊</div>
+      <div class="section-title">
+        <h2>3. Zahlen: ROI & Wertentwicklung</h2>
+        <p>Rendite-Modell, 5-Jahres-Prognose, Best-Case</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+        <div class="metrics">
+          <div class="metric"><span class="mval">5,4%</span><span class="mlbl">Brutto ROI p.a.</span></div>
+          <div class="metric"><span class="mval">2,8%</span><span class="mlbl">Netto ROI p.a.</span></div>
+          <div class="metric"><span class="mval">41%</span><span class="mlbl">5J Total Return</span></div>
+          <div class="metric"><span class="mval">72%</span><span class="mlbl">Auslastung</span></div>
+        </div>
+
+        <div class="prose">
+          <h3>Rendite-Annahmen (konservativ)</h3>
+          <ul>
+            <li>7,5% Brutto-Mietrendite (Jahresertrag ÷ Kaufpreis)</li>
+            <li>72% durchschnittliche Auslastung über 12 Monate</li>
+            <li>30% Managementfee (professionelle Verwaltung vor Ort)</li>
+            <li>0,5% p.a. CapEx-Reserve (Reparaturen, Upgrades)</li>
+            <li>5% jährliche Kapitalzuwachs (Immobilienwertentwicklung)</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Unit</th><th>Brutto %</th><th>Netto %</th><th>5J Return</th></tr></thead>
+            <tbody>
+              <tr><td><strong>301</strong></td><td>5,4%</td><td>2,78%</td><td>41,53%</td></tr>
+              <tr><td><strong>303</strong></td><td>5,4%</td><td>2,75%</td><td>41,36%</td></tr>
+              <tr><td><strong>305</strong></td><td>5,4%</td><td>2,73%</td><td>41,29%</td></tr>
+              <tr><td><strong>405 ⭐</strong></td><td>5,4%</td><td class="td-highlight">2,86%</td><td class="td-highlight">41,93%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight">
+          <strong>Total Return Berechnung:</strong> Netto-Cashflow (2,7–2,9% p.a.) + Kapitalgewinn (~27% über 5 Jahre) = 41–42% Gesamtertrag über 5 Jahre. Das ist ein starker Hybrid aus Income & Appreciation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Finanzierungsplan -->
+  <div class="section-card" id="s4">
+    <div class="section-header" onclick="toggle(this)">
+      <div class="section-icon" style="background:#fce7f3;">💰</div>
+      <div class="section-title">
+        <h2>Finanzierungsmodelle für alle</h2>
+        <p>Short, Mid & Long-Term Strategien für deutsche HNW-Investoren</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+        <div class="prose"><h3>Modell A: Eigentümer-Finanzierung (Schnell & Konservativ)</h3></div>
+
+        <div class="fin-scenario">
+          <div class="fin-title">Struktur:</div>
+          <div class="fin-row"><span class="fin-label">Eigenkapital</span><span class="fin-value">40% (~550K–620K USD)</span></div>
+          <div class="fin-row"><span class="fin-label">Developer-Finanzierung</span><span class="fin-value">60% | 0–2% Zins | 20 Jahre</span></div>
+          <div class="fin-row"><span class="fin-label">Laufende Kosten (HOA)</span><span class="fin-value">516–690 USD/Mo</span></div>
+          <div class="fin-highlight">
+            <div class="fin-row"><span class="fin-label"><strong>Break-Even</strong></span><span class="fin-value"><strong>~6–8 Jahre Vermietung</strong></span></div>
+            <div class="fin-row"><span class="fin-label"><strong>Netto-ROI</strong></span><span class="fin-value"><strong>2,8% p.a. + Wertsteigerung</strong></span></div>
+          </div>
+          <div style="margin-top:0.75rem; font-size:0.8125rem; color:#4b5563;">
+            <strong>Ideal für:</strong> Investoren mit hohem freien Cashflow, die schnell einen USD-Sachwert kaufen wollen, ohne auf Bankendokumentation zu warten. Beliebtes Modell bei Unternehmern & Family Offices.
+          </div>
+        </div>
+
+        <div class="prose"><h3>Modell B: Hybridfinanzierung mit KfW-Mezzanin (Optimal für GmbH-Strukturen)</h3></div>
+
+        <div class="fin-scenario">
+          <div class="fin-title">Struktur:</div>
+          <div class="fin-row"><span class="fin-label">Eigenkapital (GmbH)</span><span class="fin-value">25% (~360K–410K USD)</span></div>
+          <div class="fin-row"><span class="fin-label">KfW ERP-Kapital / Mezzanin</span><span class="fin-value">20% | 4,2–4,8% | Teils tilgungsfrei 2–3J</span></div>
+          <div class="fin-row"><span class="fin-label">Senior Debt (Int. Bank)</span><span class="fin-value">55% | 5,5–6,5% | Standardtilgung</span></div>
+          <div class="fin-highlight">
+            <div class="fin-row"><span class="fin-label"><strong>Gesamtfinanzierungskosten</strong></span><span class="fin-value"><strong">~5,2% p.a.</strong></span></div>
+            <div class="fin-row"><span class="fin-label"><strong>Leverage ROI (auf EK)</strong></span><span class="fin-value"><strong>6,5–7,2% p.a.</strong></span></div>
+          </div>
+          <div style="margin-top:0.75rem; font-size:0.8125rem; color:#4b5563;">
+            <strong>Ideal für:</strong> GmbH-Strukturen mit etabliertem Geschäft, Kreditwürdigkeit bei deutschen Hausbanken (Sparkasse, Deutsche Bank, Commerzbank). KfW-Komponente senkt den EK-Bedarf erheblich und erlaubt Tax-Planning.
+          </div>
+        </div>
+
+        <div class="prose"><h3>Modell C: Leveraged Financing (Aggressiv, für erfahrene Investor:innen)</h3></div>
+
+        <div class="fin-scenario">
+          <div class="fin-title">Struktur:</div>
+          <div class="fin-row"><span class="fin-label">Eigenkapital</span><span class="fin-value">20% (~290K–350K USD)</span></div>
+          <div class="fin-row"><span class="fin-label">Developer-Kredit (Vorfinanzierung)</span><span class="fin-value">30% | 3–4% | 10–12 Jahre</span></div>
+          <div class="fin-row"><span class="fin-label">Senior Debt (Int. Bank)</span><span class="fin-value">50% | 5,8–7,0% | 15 Jahre</span></div>
+          <div class="fin-highlight">
+            <div class="fin-row"><span class="fin-label"><strong>Loan-to-Value (LTV)</strong></span><span class="fin-value"><strong">80% – Hohes Exposure</strong></span></div>
+            <div class="fin-row"><span class="fin-label"><strong>Leverage ROI auf EK</strong></span><span class="fin-value"><strong>8,5–10,2% p.a.</strong></span></div>
+          </div>
+          <div style="margin-top:0.75rem; font-size:0.8125rem; color:#4b5563;">
+            <strong>Ideal für:</strong> Erfahrene Multi-Immobilien-Investoren mit stabilen Vermietungsabsichten. Höhere Rendite, aber auch höheres Risiko bei Marktabschwung oder Auslastungs-Rückgang.
+          </div>
+        </div>
+
+        <div class="prose"><h3>Modell D: Partnermodell mit Co-Investor (Risikoteilung)</h3></div>
+
+        <div class="fin-scenario">
+          <div class="fin-title">Struktur:</div>
+          <div class="fin-row"><span class="fin-label">Investor A (Lead)</span><span class="fin-value">50% Eigenkapital + 25% Debt</span></div>
+          <div class="fin-row"><span class="fin-label">Investor B (Partner)</span><span class="fin-value">50% Eigenkapital + 25% Debt</span></div>
+          <div class="fin-row"><span class="fin-label">Developer/Bank-Finanzierung</span><span class="fin-value">50% Restfinanzierung</span></div>
+          <div class="fin-highlight">
+            <div class="fin-row"><span class="fin-label"><strong>Gesamtfinanzierung</strong></span><span class="fin-value"><strong>100% abgedeckt | Risiko 1:1 geteilt</strong></span></div>
+            <div class="fin-row"><span class="fin-label"><strong>Vermietungsverwaltung</strong></span><span class="fin-value"><strong>Professioneller Manager vor Ort</strong></span></div>
+          </div>
+          <div style="margin-top:0.75rem; font-size:0.8125rem; color:#4b5563;">
+            <strong>Ideal für:</strong> Zwei Werftleiter oder Manager, die gemeinsam eine Einheit kaufen, Risiken teilen und von professionellem On-Site-Management profitieren. Häufig in Paaren realisiert.
+          </div>
+        </div>
+
+        <div class="warning-box">
+          💡 <strong>Bankpartner für deutsche HNW-Investor:innen:</strong><br>
+          • Sparkasse Bremen · Deutsche Bank International · Commerzbank Ausland<br>
+          • ING-DiBa Immobilienfinanzierung · Postbank International<br>
+          • Spezialisten: Berenberg Bank, Nord LB (Werften-Sektorkenntnisse)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Zielgruppen -->
+  <div class="section-card" id="s5">
+    <div class="section-header" onclick="toggle(this)">
+      <div class="section-icon" style="background:#ede9fe;">🎯</div>
+      <div class="section-title">
+        <h2>Zielgruppen & Messages</h2>
+        <p>Werftleiter, Ingenieure, Unternehmer: Ihre Kaufmotivation</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+        <div class="werften-grid">
+          <div class="werft-card">
+            <div class="werft-name">⚓ Naval Systems & Submarine Engineers</div>
+            <div class="werft-location">ThyssenKrupp, Lürssen, Atlas Elektronik, German Naval Yards</div>
+            <div class="werft-spec">
+              <strong>Profil:</strong> Senior Engineers, Projektleiter, VP Engineering mit 150K–300K EUR/Jahr.<br><br>
+              <strong>Motivation:</strong> „Ich baue Kriegsschiffe & U-Boote für NATO – mein Vermögen sollte außerhalb von EUR liegen."<br><br>
+              <strong>Key Messages:</strong> Technische Exzellenz (Solar, Backup-Gen, Redundanzen) · USD-Inflationshedge · Lifestyle (Wassersport) · Sicherheit (stabile DR, konservativ).
+            </div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">📊 Port & Logistics Management</div>
+            <div class="werft-location">Bremerhaven Hafen, HHLA Hamburg, Offshore-Terminal-Betreiber</div>
+            <div class="werft-spec">
+              <strong>Profil:</strong> Terminal Manager, Supply-Chain Direktoren, Hafenoperationen-Chefs (120K–250K EUR/a).<br><br>
+              <strong>Motivation:</strong> „Ich lenke globale Waren-Flows – warum nicht auch mein Kapital global diversifizieren?"<br><br>
+              <strong>Key Messages:</strong> Globale Standort-Perspektive · Währungshedge · Rendite + Wertsteigerung · Wartungsfreier Vermögenszuwachs.
+            </div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">🏭 Mittelständische Unternehmer & Family Offices</div>
+            <div class="werft-location">Zulieferer, Spezialisten, Familien-Holdinggesellschaften in der maritimen Branche</div>
+            <div class="werft-spec">
+              <strong>Profil:</strong> GmbH-Inhaber, Geschäftsführer mit 300K–1M EUR freiem Cashflow/a.<br><br>
+              <strong>Motivation:</strong> „Ich suche sichere, nachhaltige USD-Assets für Nachfolgeplanung & Vermögensschutz."<br><br>
+              <strong>Key Messages:</strong> CONFOTUR-Steuervorteile · Nachhaltige Struktur für Familienvermögen · Hybrid-Finanzierung mit KfW · Professionelle Verwaltung.
+            </div>
+          </div>
+
+          <div class="werft-card">
+            <div class="werft-name">🌍 Geopolitik-Bewusste Investor:innen</div>
+            <div class="werft-location">Alle Cluster: Manager mit geostrategischem Interesse</div>
+            <div class="werft-spec">
+              <strong>Profil:</strong> HNW mit Verständnis für maritimen Sektor, geopolitische Risiken, Rohstoff-Volatilität.<br><br>
+              <strong>Motivation:</strong> „Naval Rearmament bedeutet neue Unsicherheit – ich sichern EUR durch USD & externe Assets."<br><br>
+              <strong>Key Messages:</strong> Geopolitisches Hedging · Dezentralisierung außerhalb Eurozone · Stabilität in der DR (politisch, wirtschaftlich) · Atlantic-Narrative.
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight">
+          <strong>Gemeinsamer Denominator:</strong> Hochqualifiziert, EUR-verdienend, risiko-bewusst, international denkend, suchen professionelle USD-Sachwerte mit Rendite + Schutz.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Kontakt -->
+  <div class="contact-card" id="s6">
+    <h2>Kontakt & Nächste Schritte</h2>
+    <p style="font-size: 0.875rem; margin-bottom: 1.5rem;">Für Fragen, Site-Visits oder Finanzierungspräqualifizierungen</p>
+    <div class="contact-info">
+      <span>🏢 <strong>Cristal Atlantic Investments GmbH</strong> – Bremen, Deutschland</span>
+      <span>📧 <a href="mailto:contact@cristal-atlantic.de">contact@cristal-atlantic.de</a></span>
+      <span>📞 +49 421 [TBD]</span>
+      <span>🌐 <a href="#">cristal-atlantic.de</a></span>
+    </div>
+    <div style="margin-top:1.25rem;">
+      <button class="btn btn-wa" onclick="shareWhatsApp()" style="margin:0.25rem auto;">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Über WhatsApp anfragen
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">Version 2.0 · März 2026 · Deutsche Werften & Marine-Cluster Edition<br>Für Makler, Berater und qualifizierte Investoren. 28 Original-Produktfotos. Selbstenthaltendes HTML-Tool für WhatsApp-Sharing.</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Link kopiert!</div>
+
+<script>
+let currentSlide = 0;
+let totalSlides = 28;
+
+function initGallery() {
+  const dotsContainer = document.getElementById('dots');
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => showSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+  updateCounter();
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  updateSlides();
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+  updateSlides();
+}
+
+function showSlide(n) {
+  currentSlide = n;
+  updateSlides();
+}
+
+function updateSlides() {
+  const slides = document.querySelectorAll('.gallery-slide');
+  const dots = document.querySelectorAll('.gallery-dot');
+  slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  updateCounter();
+}
+
+function updateCounter() {
+  document.getElementById('current').textContent = currentSlide + 1;
+}
+
+function toggle(header) {
+  const card = header.closest('.section-card');
+  card.classList.toggle('open');
+}
+
+function scrollTo(id, pill) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  const card = document.getElementById(id);
+  if (card) card.classList.add('open');
+}
+
+function shareWhatsApp() {
+  const msg = encodeURIComponent('🌊 Cristal Oasis Cabarete – Für deutsche Werften & Marinestandorte\n\nNur 4 von 17 Luxury-Ozeanfront-Residenzen verfügbar. 41% 5J-Total-Return. USD-Sachwert.\n\nPräsentation: ' + window.location.href);
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+function shareEmail() {
+  const sub = encodeURIComponent('Cristal Oasis – Investment für deutsche Werften');
+  const body = encodeURIComponent('Sehr geehrte Damen und Herren,\n\nbitte finden Sie anbei die Präsentation zu Cristal Oasis Cabarete – speziell für Werftleiter, Ingenieure und Unternehmer aus der deutschen maritimen Industrie.\n\n' + window.location.href + '\n\nMit freundlichen Grüßen');
+  window.open('mailto:?subject=' + sub + '&body=' + body);
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initGallery);
+</script>
+
+<script>
+(function() {
+  var PRELOAD_COUNT = 5; // preload first N slides immediately
+
+  function resizedSrc(src) {
+    // Append width hint for WordPress CDN resolution reduction
+    if (!src) return src;
+    return src.indexOf('?') === -1 ? src + '?w=800' : src + '&w=800';
+  }
+
+  function loadSlide(el) {
+    if (!el || el.dataset.loaded) return;
+    var src = el.dataset.src;
+    if (!src) return;
+    el.style.backgroundImage = "url('" + resizedSrc(src) + "')";
+    el.dataset.loaded = 'true';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var slides = document.querySelectorAll('.gallery-slide');
+
+    // 1. Immediately preload first PRELOAD_COUNT slides
+    for (var i = 0; i < Math.min(PRELOAD_COUNT, slides.length); i++) {
+      loadSlide(slides[i]);
+    }
+
+    // 2. Patch updateSlides to lazy-load on navigation
+    var origUpdateSlides = window.updateSlides;
+    window.updateSlides = function() {
+      origUpdateSlides();
+      var s = document.querySelectorAll('.gallery-slide');
+      var cur = window.currentSlide || 0;
+      loadSlide(s[cur]);
+      loadSlide(s[cur + 1]);
+      loadSlide(s[cur + 2]);
+    };
+
+    // 3. IntersectionObserver as scroll-based fallback
+    //    rootMargin large enough to catch gallery when user scrolls to it
+    if ('IntersectionObserver' in window) {
+      var galleryContainer = document.getElementById('gallery');
+      if (galleryContainer) {
+        var galleryObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              // Gallery is visible — load current + next 2
+              var s = document.querySelectorAll('.gallery-slide');
+              var cur = window.currentSlide || 0;
+              loadSlide(s[cur]);
+              loadSlide(s[cur + 1]);
+              loadSlide(s[cur + 2]);
+            }
+          });
+        }, { rootMargin: '400px' });
+        galleryObserver.observe(galleryContainer);
+      }
+    }
+  });
+})();
+</script>
+
+
+</body>
+</html>
